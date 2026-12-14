@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nearby Social Finder</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0f4ff;
+ color:#222;
+}
+header{
+ background:#315bea;
+ color:white;
+ padding:22px;
+ text-align:center;
+}
+.container{padding:20px}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:15px;
+ margin-top:18px;
+ box-shadow:0 3px 12px #0001;
+}
+button{
+ background:#315bea;
+ color:white;
+ border:0;
+ padding:13px 20px;
+ border-radius:9px;
+ font-size:16px;
+ width:100%;
+}
+input{
+ width:100%;
+ padding:13px;
+ margin:10px 0;
+ border:1px solid #ccc;
+ border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>📍 Nearby Social Finder</h2>
+<p>अपने आसपास के लोगों से जुड़ें</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h3>अपनी प्रोफाइल बनाएं</h3>
+<input id="name" placeholder="अपना नाम लिखें">
+<input id="city" placeholder="अपना शहर लिखें">
+<input id="instagram" placeholder="Instagram ID">
+<input id="facebook" placeholder="Facebook ID">
+<button onclick="saveProfile()">प्रोफाइल सेव करें</button>
+</div>
+
+<div class="card">
+<h3>🔎 Nearby People</h3>
+<p id="status">आसपास के लोगों को खोजने के लिए अनुमति दें।</p>
+<button onclick="findPeople()">Location चालू करें</button>
+</div>
+</div>
+
+<script>
+function saveProfile(){
+ let name=document.getElementById("name").value;
+ let city=document.getElementById("city").value;
+ let instagram=document.getElementById("instagram").value;
+ let facebook=document.getElementById("facebook").value;
+
+ if(!name || !city){
+ alert("नाम और शहर भरें");
+ return;
+ }
+
+ localStorage.setItem("profile",JSON.stringify({
+ name,city,instagram,facebook
+ }));
+ alert("आपकी प्रोफाइल सेव हो गई!");
+}
+
+function findPeople(){
+ if(!navigator.geolocation){
+ document.getElementById("status").innerText="Location उपलब्ध नहीं है";
+ return;
+ }
+ navigator.geolocation.getCurrentPosition(
+ function(position){
+ document.getElementById("status").innerText=
+ "आपकी Location मिल गई! Latitude: "+
+ position.coords.latitude;
+ },
+ function(){
+ document.getElementById("status").innerText=
+ "Location अनुमति नहीं मिली";
+ }
+ );
+}
+</script>
+
+</body>
+</html>
